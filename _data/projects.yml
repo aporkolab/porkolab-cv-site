@@ -50,19 +50,19 @@ projects:
 
   - id: feastfrenzy
     name: FeastFrenzy
-    stack: [Angular, Spring Boot, Docker]
+    stack: [Angular, Node.js, Express, MySQL, Docker]
     links:
       repo: https://github.com/APorkolab/FeastFrenzy
     mermaid: |
       sequenceDiagram
-        User->>Angular: Order
-        Angular->>SpringBoot: POST /api
-        SpringBoot->>DB: Transaction
-        DB-->>SpringBoot: OK
+        User->>Angular: Create purchase
+        Angular->>Express: POST /api/v1/purchases
+        Express->>MySQL: Transaction
+        MySQL-->>Express: Commit
     description:
-      en: Multi-tenant catering resource planner with transactional ordering and inventory locking.
-      de: Mandantenfähiger Verpflegungsplaner.
-      hu: Multi-tenant étkeztetési erőforrás-tervező rendszer tranzakciókezeléssel.
+      en: Cafeteria purchase management with role-based access, employee records and transactional purchase creation.
+      de: Verwaltung von Kantineneinkäufen mit rollenbasiertem Zugriff, Mitarbeiterdaten und transaktionaler Erfassung.
+      hu: Büfévásárlások kezelése szerepköralapú hozzáféréssel, dolgozói nyilvántartással és tranzakcióban rögzített vásárlásokkal.
 
   - id: sudoqmaestro
     name: SudoQMaestro
